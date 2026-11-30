@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silica Studio | Next-Generation Interactive UI, Audio & Telemetry Suite</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <meta name="description" content="A unified collection of 7 zero-dependency Web Component engines for developer platforms, fintech, autonomous systems, and spatial computing." />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load all 7 standalone micro-engines -->
+  <script src="./aether/aether-core.js"></script>
+  <script src="./kinetix/kinetix-core.js"></script>
+  <script src="./sonix/sonix-core.js"></script>
+  <script src="./tactile/tactile-core.js"></script>
+  <script src="./cipher/cipher-core.js"></script>
+  <script src="./chronos/chronos-core.js"></script>
+  <script src="./pulse/pulse-core.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background: #040509;
+      color: #f1f5f9;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bento-card {
+      background: radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.04) 0%, rgba(10, 13, 22, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      transition: border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.20);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .swatch-btn[data-active="true"] {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px #040509, 0 0 0 4px rgba(255, 255, 255, 0.7);
+    }
+
+    .lib-tab[data-active="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .view-tab[data-active="true"] {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .card-action-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.15s ease;
+    }
+
+    .card-action-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    pre::-webkit-scrollbar {
+      height: 5px;
+      width: 5px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+
+    /* Hide scrollbars across browsers for navigation */
+    nav, .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white flex flex-col">
+
+  <!-- ==================================================================== -->
+  <!-- MASTER TOPBAR: Brand, 7 Library Tabs, View Switcher & Themes -->
+  <!-- ==================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#040509]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Logo + Tag -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <aether-core id="header-avatar" theme="pearl" state="nebula" width="24" height="24"></aether-core>
+        <div class="flex items-center gap-2">
+          <span class="font-bold tracking-tight text-white text-sm sm:text-base">Silica Studio</span>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">7 ENGINES</span>
+        </div>
+      </div>
+
+      <!-- 7 Library Navigation Tabs (Compact Segmented Pill, Zero Scrollbar) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/[0.03] p-1 rounded-full border border-white/[0.08] shrink-0" id="master-lib-tabs">
+        <button data-lib="aether" data-active="true"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Aether
+        </button>
+        <button data-lib="kinetix"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Kinetix
+        </button>
+        <button data-lib="sonix"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Sonix
+        </button>
+        <button data-lib="tactile"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Tactile
+        </button>
+        <button data-lib="cipher"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Cipher
+        </button>
+        <button data-lib="chronos"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Chronos
+        </button>
+        <button data-lib="pulse"
+          class="lib-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          Pulse
+        </button>
+      </nav>
+
+      <!-- Right Controls: View Switcher (Mockup vs Presets) + Color Swatches -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        
+        <!-- View Switcher -->
+        <div class="flex items-center bg-white/[0.04] p-1 rounded-full border border-white/10" id="master-views">
+          <button data-view="mockup" data-active="true"
+            class="view-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 transition cursor-pointer">
+            Applications
+          </button>
+          <button data-view="presets"
+            class="view-tab px-3 py-1 rounded-full text-xs font-medium text-slate-400 transition cursor-pointer">
+            Presets (9x)
+          </button>
+        </div>
+
+        <!-- Color Swatches -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-white/[0.03] px-2.5 py-1.5 rounded-full border border-white/[0.08]" id="master-themes">
+          <button data-theme="pearl" data-active="true" title="Pearl" class="swatch-btn w-3 h-3 rounded-full bg-slate-100 cursor-pointer transition"></button>
+          <button data-theme="indigo" title="Indigo" class="swatch-btn w-3 h-3 rounded-full bg-violet-500 cursor-pointer transition"></button>
+          <button data-theme="emerald" title="Emerald" class="swatch-btn w-3 h-3 rounded-full bg-emerald-400 cursor-pointer transition"></button>
+          <button data-theme="amber" title="Amber" class="swatch-btn w-3 h-3 rounded-full bg-amber-400 cursor-pointer transition"></button>
+          <button data-theme="cyan" title="Cyan" class="swatch-btn w-3 h-3 rounded-full bg-cyan-400 cursor-pointer transition"></button>
+          <button data-theme="crimson" title="Crimson" class="swatch-btn w-3 h-3 rounded-full bg-rose-500 cursor-pointer transition"></button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Library Tabs Bar -->
+    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 py-2 border-t border-white/[0.06] bg-[#040509]">
+      <button data-lib="aether" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Aether</button>
+      <button data-lib="kinetix" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Kinetix</button>
+      <button data-lib="sonix" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Sonix</button>
+      <button data-lib="tactile" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Tactile</button>
+      <button data-lib="cipher" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Cipher</button>
+      <button data-lib="chronos" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Chronos</button>
+      <button data-lib="pulse" class="lib-tab px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 border border-white/10 shrink-0">Pulse</button>
+    </div>
+  </header>
+
+  <!-- ==================================================================== -->
+  <!-- MAIN CONTAINER: Switches between Libraries & Views -->
+  <!-- ==================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-6 py-8 flex-1 flex flex-col">
+
+    <!-- Header Description Banner per active Library -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <h1 id="lib-title" class="text-2xl font-bold tracking-tight text-white">Aether</h1>
+          <span id="lib-tag" class="text-xs font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300">&lt;aether-core&gt;</span>
+        </div>
+        <p id="lib-desc" class="text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed">
+          Volumetric ambient backdrops, liquid auroras, and atmospheric canvas meshes for high-conversion Hero sections with zero external 3D dependencies.
+        </p>
+      </div>
+
+      <!-- Quick action link -->
+      <a id="lib-folder-link" href="./aether/index.html" class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition shrink-0">
+        <span>Open Isolated Suite</span>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- CONTAINER 1: MOCKUP VIEW (Real-World In-Context Applications) -->
+    <div id="view-mockup" class="pt-8 flex-1 flex flex-col">
+
+      <!-- ================================================================ -->
+      <!-- 1. AETHER MOCKUP: Multiple Real-World Hero Sections -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-12" data-mockup="aether">
+        
+        <!-- Hero Application 1: Distributed Edge Cloud (HyperGrid) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono text-slate-400">APPLICATION 01 • GLOBAL EDGE CLOUD INFRASTRUCTURE</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">preset: horizon</span>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#050711] shadow-2xl min-h-[460px] flex items-center justify-center p-8 sm:p-14">
+            <aether-core state="horizon" theme="pearl" intensity="balanced" class="absolute inset-0 w-full h-full" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;"></aether-core>
+            <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                The distributed edge kernel that reacts at the speed of light.
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                Deploy in-memory microservices with hardware isolation, zero cold starts, and sub-millisecond execution across global points of presence.
+              </p>
+              <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button class="px-6 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg">
+                  Deploy Free Cluster
+                </button>
+                <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+                  Architecture Docs →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Application 2: Autonomous Agent Reasoning (Synapse AI) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono text-slate-400">APPLICATION 02 • AUTONOMOUS AGENT REASONING ENGINE</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">preset: nebula</span>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#070913] shadow-2xl min-h-[460px] flex items-center justify-center p-8 sm:p-14">
+            <aether-core state="nebula" theme="pearl" intensity="balanced" class="absolute inset-0 w-full h-full" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;"></aether-core>
+            <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Intelligence orchestrated at the speed of thought.
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                Direct self-organizing agent swarms with persistent episodic memory, real-time tool calling, and deterministic multi-turn verification.
+              </p>
+              <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button class="px-6 py-3 rounded-full bg-violet-400 hover:bg-violet-300 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg shadow-violet-500/20">
+                  Launch Agent Sandbox
+                </button>
+                <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+                  Explore API Reference →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Application 3: Enterprise Zero-Trust Security (Prism Vault) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono text-slate-400">APPLICATION 03 • ENTERPRISE ZERO-TRUST SECURITY</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">preset: spotlight</span>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0c0a06] shadow-2xl min-h-[460px] flex items-center justify-center p-8 sm:p-14">
+            <aether-core state="spotlight" theme="pearl" intensity="balanced" class="absolute inset-0 w-full h-full" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;"></aether-core>
+            <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Eliminate blind spots in your infrastructure security.
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                Protect API secrets, database credentials, and production keys with continuous rotation, hardware enclave isolation, and real-time threat quarantine.
+              </p>
+              <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg shadow-amber-400/20">
+                  Request Security Audit
+                </button>
+                <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+                  Read Cryptographic Whitepaper →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 2. KINETIX MOCKUP: Architecture Bento Grid & Semantic Engine -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-10 hidden" data-mockup="kinetix">
+        
+        <!-- Application 1: Distributed Cloud Architecture -->
+        <div class="space-y-4">
+          <div class="text-center space-y-1 max-w-xl mx-auto pb-1">
+            <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 01 • SYSTEMS TOPOLOGY</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Engineered for Autonomous Resilience</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Bento 1: Edge Mesh Routing -->
+            <div class="bento-card rounded-2xl p-6 flex flex-col justify-between h-[340px]">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-mono text-slate-400">01 / TOPOLOGY</span>
+                <h4 class="text-base font-semibold text-white">Edge Mesh Routing</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Multi-region routing with magnetic packet deflection under heavy congestion.</p>
+              </div>
+              <div class="w-full flex items-center justify-center my-auto py-2">
+                <kinetix-core state="mesh" theme="pearl" width="230" height="110"></kinetix-core>
+              </div>
+              <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Rate: 1.4M pkt/s</span>
+                <span class="text-emerald-400">Healthy</span>
+              </div>
+            </div>
+
+            <!-- Bento 2: DAG Cascade -->
+            <div class="bento-card rounded-2xl p-6 flex flex-col justify-between h-[340px]">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-mono text-slate-400">02 / ORCHESTRATION</span>
+                <h4 class="text-base font-semibold text-white">DAG Task Cascade</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Acyclic task graph orchestrating parallel subagent execution and merging results.</p>
+              </div>
+              <div class="w-full flex items-center justify-center my-auto py-2">
+                <kinetix-core state="cascade" theme="pearl" width="230" height="110"></kinetix-core>
+              </div>
+              <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Pipelines: 8 Parallel</span>
+                <span class="text-emerald-400">Synchronized</span>
+              </div>
+            </div>
+
+            <!-- Bento 3: Zero-Trust Shield -->
+            <div class="bento-card rounded-2xl p-6 flex flex-col justify-between h-[340px]">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-mono text-slate-400">03 / SECURITY</span>
+                <h4 class="text-base font-semibold text-white">Zero-Trust Shield</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Counter-rotating cryptographic barriers deflecting unauthorized intrusion probes.</p>
+              </div>
+              <div class="w-full flex items-center justify-center my-auto py-2">
+                <kinetix-core state="shield" theme="pearl" width="230" height="110"></kinetix-core>
+              </div>
+              <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Threats Blocked: 100%</span>
+                <span class="text-emerald-400">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application 2: Vector Space & State Consensus -->
+        <div class="space-y-4 pt-4 border-t border-white/[0.08]">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono text-slate-400">APPLICATION 02 • SEMANTIC LATENCY &amp; CONSENSUS BUS</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">vector + sync</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Vector Index Cloud -->
+            <div class="bento-card rounded-2xl p-6 flex flex-col justify-between h-[280px]">
+              <div class="space-y-1">
+                <span class="text-[11px] font-mono text-slate-400">04 / EMBEDDINGS</span>
+                <h4 class="text-base font-semibold text-white">3D Vector Latency Cloud</h4>
+                <p class="text-xs text-slate-400">High-dimensional vector indexing with instant k-NN nearest-neighbor search beams.</p>
+              </div>
+              <div class="w-full flex items-center justify-center my-auto py-2">
+                <kinetix-core state="vector" theme="pearl" width="300" height="100"></kinetix-core>
+              </div>
+              <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Indexed: 4.8M Vectors</span>
+                <span class="text-emerald-400">Cosine: 1.2ms</span>
+              </div>
+            </div>
+
+            <!-- Harmonic Consensus -->
+            <div class="bento-card rounded-2xl p-6 flex flex-col justify-between h-[280px]">
+              <div class="space-y-1">
+                <span class="text-[11px] font-mono text-slate-400">05 / CONSENSUS</span>
+                <h4 class="text-base font-semibold text-white">Harmonic State Sync</h4>
+                <p class="text-xs text-slate-400">Tri-state consensus protocol locking phase coherence across distributed replicas on hover.</p>
+              </div>
+              <div class="w-full flex items-center justify-center my-auto py-2">
+                <kinetix-core state="sync" theme="pearl" width="300" height="100"></kinetix-core>
+              </div>
+              <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Cluster: 128 Replicas</span>
+                <span class="text-emerald-400">Quorum: Locked</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 3. SONIX MOCKUP: Spatial Acoustics & Live Voice Agent Console -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-10 hidden" data-mockup="sonix">
+        
+        <!-- App 1: 48kHz Acoustic Telemetry -->
+        <div class="rounded-3xl border border-white/15 bg-[#070b14] p-8 sm:p-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 01 • SPATIAL AUDIO BUS</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">48kHz Real-Time Acoustic Telemetry Monitor</h3>
+            </div>
+
+            <!-- Live Mic Trigger -->
+            <button id="mock-mic-btn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-mono text-white cursor-pointer transition">
+              <span id="mock-mic-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span id="mock-mic-label">Connect Live Microphone</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- Left: Waveform Stream -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>PRIMARY VOCAL STREAM</span>
+                <span class="text-emerald-400 font-semibold">ACTIVE</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <sonix-core state="waveform" theme="pearl" mode="speaking" width="380" height="130"></sonix-core>
+              </div>
+              <p class="text-xs text-slate-400">Liquid harmonic ribbons with vocal F1/F2 formants and fluid syllabic cadence.</p>
+            </div>
+
+            <!-- Right: Studio 24-Band Spectrum Bars -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>24-BAND SPECTRUM ANALYZER</span>
+                <span class="text-slate-300">Peak-Hold Studio</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <sonix-core state="bars" theme="pearl" mode="speaking" width="380" height="130"></sonix-core>
+              </div>
+              <p class="text-xs text-slate-400">Precision frequency equalizer with dynamic damping and floor reflection physics.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- App 2: Conversational Voice AI Studio -->
+        <div class="rounded-3xl border border-white/15 bg-[#050811] p-8 sm:p-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 02 • VOICE AGENT RUNTIME</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Conversational AI Voice Activity &amp; Timeline Inspector</h3>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">VAD Active</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Latency: 84ms</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- 360 Radial Voice Halo -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>360° RADIAL FREQUENCY HALO</span>
+                <span class="text-violet-400">Voice Activity Pulse</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <sonix-core state="radial" theme="pearl" mode="speaking" width="380" height="130"></sonix-core>
+              </div>
+              <p class="text-xs text-slate-400">Circular radial frequency ring pulsing to instantaneous voice energy and speech cadence.</p>
+            </div>
+
+            <!-- Timeline Recording Buffer -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>RECORDING BUFFER &amp; TIMELINE</span>
+                <span class="text-slate-300">Playhead Tracking</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <sonix-core state="cadence" theme="pearl" mode="speaking" width="380" height="130"></sonix-core>
+              </div>
+              <p class="text-xs text-slate-400">Continuous buffer timeline with interactive scrubbing playhead and audio envelope trace.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 4. TACTILE MOCKUP: Command Palette & POS Keypad -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-10 hidden" data-mockup="tactile">
+        
+        <!-- App 1: Linear-style Command Palette -->
+        <div class="rounded-3xl border border-white/15 bg-[#090b14] p-8 sm:p-10 space-y-8 max-w-3xl mx-auto">
+          <div class="text-center space-y-2">
+            <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 01 • WEB AUDIO API (ZERO MP3)</span>
+            <h3 class="text-2xl font-bold text-white tracking-tight">Haptic &amp; Sound-Enhanced Command Console</h3>
+            <p class="text-xs text-slate-400">Click any action below with your audio unmuted to hear synthesized zero-latency micro-feedback.</p>
+          </div>
+
+          <!-- Command Palette Mock -->
+          <div class="rounded-2xl border border-white/15 bg-black/60 shadow-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 px-2 text-xs font-mono text-slate-400">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span class="text-slate-200">Deployment &amp; Cluster Operations</span>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10">Cmd + K</span>
+            </div>
+
+            <!-- Action Rows with data-tactile -->
+            <div class="space-y-1.5">
+              <button data-tactile="click" class="w-full px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs text-slate-200 transition cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  <span>Save cluster configuration state</span>
+                </div>
+                <span class="font-mono text-slate-500">data-tactile="click"</span>
+              </button>
+
+              <button data-tactile="toggle" class="w-full px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs text-slate-200 transition cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+                  <span>Toggle network isolation sandbox</span>
+                </div>
+                <span class="font-mono text-slate-500">data-tactile="toggle"</span>
+              </button>
+
+              <button data-tactile="chime" class="w-full px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs text-slate-200 transition cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Promote build to production (Deploy Verified)</span>
+                </div>
+                <span class="font-mono text-emerald-400">data-tactile="chime"</span>
+              </button>
+
+              <button data-tactile="error" class="w-full px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs text-slate-200 transition cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                  <span>Revoke expired security certificate</span>
+                </div>
+                <span class="font-mono text-rose-400">data-tactile="error"</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Micro visualizer pad preview -->
+          <div class="flex items-center justify-center gap-4 pt-2">
+            <tactile-core state="click" theme="pearl" width="120" height="60"></tactile-core>
+            <tactile-core state="toggle" theme="pearl" width="120" height="60"></tactile-core>
+            <tactile-core state="chime" theme="pearl" width="120" height="60"></tactile-core>
+          </div>
+        </div>
+
+        <!-- App 2: Fintech Terminal Keypad -->
+        <div class="rounded-3xl border border-white/15 bg-[#090b14] p-8 sm:p-10 space-y-6 max-w-md mx-auto">
+          <div class="text-center space-y-1">
+            <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 02 • FINTECH TERMINAL KEYPAD</span>
+            <h4 class="text-xl font-bold text-white tracking-tight">Zero-Latency POS Keypad</h4>
+            <p class="text-xs text-slate-400">Click digits below to experience mechanical switch keystroke audio in real-time.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto pt-2">
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">1</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">2</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">3</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">4</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">5</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">6</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">7</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">8</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">9</button>
+            <button data-tactile="error" class="h-12 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 font-mono text-xs font-semibold text-rose-300 transition active:scale-95 cursor-pointer">CLR</button>
+            <button data-tactile="typing" class="h-12 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 font-mono text-sm font-semibold text-white transition active:scale-95 cursor-pointer">0</button>
+            <button data-tactile="chime" class="h-12 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 font-mono text-xs font-semibold text-emerald-300 transition active:scale-95 cursor-pointer">OK ✓</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 5. CIPHER MOCKUP: SaaS Pricing, Privacy Redact & Market Board -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-10 hidden" data-mockup="cipher">
+        
+        <!-- App 1: SaaS Pricing Table & Secret Redaction Vault -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono text-slate-400">APPLICATION 01 • SAAS PRICING &amp; PRIVACY VAULT</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">odometer + redact</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <!-- Left: Pricing Table with rolling odometer -->
+            <div class="bento-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">Enterprise Plan</span>
+                  <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Save 20%</span>
+                </div>
+                <h4 class="text-2xl font-bold text-white tracking-tight">Unlimited Global Scale</h4>
+              </div>
+
+              <!-- Rolling Odometer Display -->
+              <div class="py-4 flex flex-col items-center justify-center bg-white/[0.02] rounded-2xl border border-white/10">
+                <cipher-core id="mock-pricing-odometer" state="odometer" theme="pearl" text="$119.00/MO" width="260" height="80"></cipher-core>
+                <span class="text-[11px] font-mono text-slate-500 mt-1">Billed annually with automatic credit rollover</span>
+              </div>
+
+              <!-- Toggle Button for Billing Frequency -->
+              <div class="flex items-center justify-center gap-3 pt-2">
+                <button id="toggle-price-btn" class="px-5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-xs cursor-pointer hover:bg-slate-200 transition">
+                  Switch to Monthly ($149)
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: API Key Secret Vault with particle veil -->
+            <div class="bento-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-2">
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">Security Vault</span>
+                <h4 class="text-2xl font-bold text-white tracking-tight">Production Master API Key</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Hover your cursor over the box below to part the particle privacy veil and inspect secret key characters.
+                </p>
+              </div>
+
+              <!-- Secret Key with hover redaction veil -->
+              <div class="py-6 flex items-center justify-center bg-white/[0.02] rounded-2xl border border-white/10">
+                <cipher-core state="redact" theme="emerald" text="sk-live-9f8a4c2e" width="300" height="90"></cipher-core>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 pt-2 border-t border-white/10">
+                <span>Status: Active Key (SHA-256)</span>
+                <button class="text-slate-300 hover:text-white cursor-pointer">Rotate Key</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- App 2: Market Ticker & Terminal Decryption -->
+        <div class="space-y-4 pt-4 border-t border-white/[0.08]">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono text-slate-400">APPLICATION 02 • FINANCIAL STATUS BOARD &amp; TERMINAL STREAM</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">flip + scramble</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Split-Flap Board -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>SPLIT-FLAP STATUS BOARD</span>
+                <span class="text-emerald-400">ONLINE</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <cipher-core state="flip" theme="pearl" text="SYSTEM OPERATIONAL" width="360" height="90"></cipher-core>
+              </div>
+              <p class="text-xs text-slate-400">Airport-style mechanical split-flap display with authentic flap physics.</p>
+            </div>
+
+            <!-- Terminal Decrypt -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>TERMINAL DECRYPTION STREAM</span>
+                <span class="text-slate-300">Hover to Re-Scramble</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <cipher-core state="scramble" theme="pearl" text="KERNEL_DECRYPT_OK" width="360" height="90"></cipher-core>
+              </div>
+              <p class="text-xs text-slate-400">Cybernetic character resolver with dynamic matrix scramble on cursor hover.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 6. CHRONOS MOCKUP: Systems Execution & RAG Context Pipeline -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-10 hidden" data-mockup="chronos">
+        
+        <!-- App 1: Verification Drawer -->
+        <div class="rounded-3xl border border-white/15 bg-[#070912] p-8 sm:p-10 space-y-8 max-w-4xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 01 • AUTONOMOUS RUNTIME INSPECTOR</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Execution Pipeline &amp; Formal Verification Drawer</h3>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="mock-phase-run" class="px-3 py-1 rounded-full text-xs font-mono bg-white/10 hover:bg-white/15 text-white border border-white/20 cursor-pointer">Running</button>
+              <button id="mock-phase-done" class="px-3 py-1 rounded-full text-xs font-mono bg-white/5 hover:bg-white/10 text-slate-400 border border-white/10 cursor-pointer">Completed ✓</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- Staged CoT Tree -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>KERNEL REASONING TREE</span>
+                <span class="text-emerald-400">4 Steps</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <chronos-core id="mock-chronos-tree" state="thought" theme="pearl" phase="running" width="320" height="130"></chronos-core>
+              </div>
+              <p class="text-xs text-slate-400">Formal dependency resolution progressing across Analysis, Retrieval, Synthesis, and Verification.</p>
+            </div>
+
+            <!-- Codebase Laser Scanner -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>AST CODEBASE SCANNER</span>
+                <span class="text-slate-300">Vertical Laser</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <chronos-core id="mock-chronos-scan" state="codescan" theme="pearl" phase="running" width="320" height="130"></chronos-core>
+              </div>
+              <p class="text-xs text-slate-400">Real-time laser syntax scanner tracking cursor coordinates across AST nodes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- App 2: RAG Context & Toolcall Handshake -->
+        <div class="rounded-3xl border border-white/15 bg-[#070912] p-8 sm:p-10 space-y-8 max-w-4xl mx-auto">
+          <div class="flex items-center justify-between pb-6 border-b border-white/10">
+            <div>
+              <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 02 • CONTEXT INGESTION &amp; MCP PROTOCOL</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">RAG Context Funnel &amp; Agent Tool Handshake</h3>
+            </div>
+            <span class="text-xs font-mono text-slate-400 px-2 py-1 rounded bg-white/5 border border-white/10">128k Token Window</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- RAG Funnel -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>RAG CONTEXT FUNNEL</span>
+                <span class="text-violet-400">Active Shards</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <chronos-core state="rag" theme="pearl" phase="running" width="320" height="130"></chronos-core>
+              </div>
+              <p class="text-xs text-slate-400">Unstructured document fragments and embeddings streaming into the central inference core.</p>
+            </div>
+
+            <!-- MCP Toolcall -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>MCP PROTOCOL HANDSHAKE</span>
+                <span class="text-emerald-400">Bi-directional</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <chronos-core state="toolcall" theme="pearl" phase="running" width="320" height="130"></chronos-core>
+              </div>
+              <p class="text-xs text-slate-400">Bidirectional client-to-tool handshake orchestrating sandbox execution and structured returns.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- 7. PULSE MOCKUP: Cloud SLA Telemetry & Node Resource Matrix -->
+      <!-- ================================================================ -->
+      <div class="mockup-section space-y-10 hidden" data-mockup="pulse">
+        
+        <!-- App 1: Global Status Page -->
+        <div class="rounded-3xl border border-white/15 bg-[#060810] p-8 sm:p-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-mono text-emerald-400 font-semibold uppercase tracking-wider">All Systems Operational</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">status.hypergrid.io • Global Edge Telemetry</h3>
+            </div>
+
+            <button id="mock-spike-btn" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-mono text-white cursor-pointer transition">
+              ⚡ Simulate Traffic Spike
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Sparkline -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>REQUESTS / SECOND</span>
+                <span class="text-white font-semibold">18,420 req/s</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-2">
+                <pulse-core state="sparkline" theme="pearl" load="nominal" width="250" height="110"></pulse-core>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500">Hover for live crosshair</span>
+            </div>
+
+            <!-- Server ECG Heartbeat -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>CLUSTER HEARTBEAT (ECG)</span>
+                <span class="text-emerald-400 font-semibold">60 BPM</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-2">
+                <pulse-core state="heartbeat" theme="pearl" load="nominal" width="250" height="110"></pulse-core>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500">Phosphor sweep with P-Q-R-S-T waves</span>
+            </div>
+
+            <!-- Latency Heatmap Matrix -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>LATENCY MATRIX (p99)</span>
+                <span class="text-slate-300 font-semibold">24.8ms</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-2">
+                <pulse-core state="heatmap" theme="pearl" load="nominal" width="250" height="110"></pulse-core>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500">Continuous percentile distribution</span>
+            </div>
+          </div>
+
+          <!-- 90-Day SLA Uptime Bar -->
+          <div class="bento-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>AVAILABILITY HISTORY (LAST 90 DAYS)</span>
+              <span class="text-emerald-400 font-bold">99.998% UPTIME</span>
+            </div>
+            <div class="w-full flex items-center justify-center py-2">
+              <pulse-core state="uptime" theme="pearl" load="nominal" width="600" height="80"></pulse-core>
+            </div>
+          </div>
+        </div>
+
+        <!-- App 2: Multi-Core Node Quota Rings & Velocity Gauge -->
+        <div class="rounded-3xl border border-white/15 bg-[#060810] p-8 sm:p-10 space-y-8">
+          <div class="flex items-center justify-between pb-6 border-b border-white/10">
+            <div>
+              <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">APPLICATION 02 • HARDWARE &amp; COMPUTE MATRIX</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Compute Node Resource Allocation &amp; I/O Gauge</h3>
+            </div>
+            <span class="text-xs font-mono text-slate-400 px-2 py-1 rounded bg-white/5 border border-white/10">Node: us-east-4a</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- Multi-Core Rings -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>MULTI-CORE QUOTA RINGS</span>
+                <span class="text-cyan-400">CPU / RAM / VRAM</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <pulse-core state="ring" theme="pearl" load="nominal" width="300" height="130"></pulse-core>
+              </div>
+              <p class="text-xs text-slate-400">Concentric utilization arcs measuring CPU Core allocation (68%), RAM (42%), and GPU VRAM (81%).</p>
+            </div>
+
+            <!-- Velocity Gauge -->
+            <div class="bento-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>RADIAL VELOCITY GAUGE</span>
+                <span class="text-emerald-400">I/O Throughput</span>
+              </div>
+              <div class="w-full flex items-center justify-center py-4">
+                <pulse-core state="gauge" theme="pearl" load="nominal" width="300" height="130"></pulse-core>
+              </div>
+              <p class="text-xs text-slate-400">240° damped velocity needle responding dynamically to cluster throughput spikes.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>    </div>
+
+    <!-- CONTAINER 2: PRESETS VIEW (The 3x3 Bento Component Gallery & Code Generator) -->
+    <div id="view-presets" class="pt-8 flex-1 flex-col hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-3 sm:grid-rows-3 gap-4 flex-1" id="presets-grid">
+        <!-- Injected dynamically by JS based on the active library! -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL: Code Inspector (Web Component, Standalone, React, Agent Prompt) -->
+  <!-- ==================================================================== -->
+  <div id="inspect-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="w-full max-w-xl rounded-2xl bg-[#0b0e17] border border-white/15 shadow-2xl p-6 space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-title" class="text-lg font-semibold text-white font-mono">mesh</span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
+            Card / 18px Badge
+          </span>
+        </div>
+        <button id="close-modal-btn" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 cursor-pointer transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="bg-black/60 rounded-xl p-4 border border-white/[0.08] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.06]">
+          <div class="flex items-center gap-1" id="modal-formats">
+            <button data-format="webcomponent" data-active="true" class="px-2.5 py-1 rounded-md text-xs font-mono text-white bg-white/10 cursor-pointer">Web Component</button>
+            <button data-format="html" class="px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white cursor-pointer">Standalone</button>
+            <button data-format="react" class="px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white cursor-pointer">React</button>
+            <button data-format="agent" class="px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white cursor-pointer">Agent Prompt</button>
+          </div>
+          <button id="modal-copy-btn" class="px-3 py-1 rounded-md bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-xs font-mono text-slate-200 hover:text-white cursor-pointer inline-flex items-center gap-1.5 transition">
+            <span id="modal-copy-label">Copy Code</span>
+          </button>
+        </div>
+        <pre id="modal-code-preview" class="text-xs leading-relaxed font-mono text-slate-300 overflow-x-auto max-h-56 overflow-y-auto select-all"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Hub Script -->
+  <script>
+    const LIB_DATA = {
+      aether: {
+        title: 'Aether',
+        tag: '<aether-core>',
+        desc: 'Volumetric ambient backdrops, liquid auroras, and atmospheric canvas meshes for high-conversion Hero sections with zero external 3D dependencies.',
+        folder: './aether/index.html',
+        tagEl: 'aether-core',
+        engine: window.Aether,
+        presets: [
+          { state: 'aurora', title: 'Liquid Mesh Aurora', desc: 'Organic gradient ribbons undulating with cursor proximity.' },
+          { state: 'horizon', title: '3D Horizon Grid', desc: 'Perspective horizon grid rolling with cursor parallax.' },
+          { state: 'spotlight', title: 'Volumetric God-Ray', desc: 'Conical light beam with illuminated dust tracking the cursor.' },
+          { state: 'starfield', title: 'Deep-Space Warp', desc: '3D warp starfield accelerating on click and cursor movement.' },
+          { state: 'topography', title: 'Iso-Contour Elevation', desc: 'Topographic contour elevation rings morphing in real time.' },
+          { state: 'vortex', title: 'Orbital Singularity', desc: 'Logarithmic accretion filaments orbiting a gravitational core.' },
+          { state: 'matrix', title: 'Photonic Rain', desc: 'Vertical stream of photons traveling at quantum velocities.' },
+          { state: 'caustics', title: 'Refractive Wave Mesh', desc: 'Optical water surface interference and light refraction pattern.' },
+          { state: 'nebula', title: 'Cosmic Constellation', desc: 'Cosmic nebula with gravitational starfield reacting to cursor drag.' }
+        ]
+      },
+      kinetix: {
+        title: 'Kinetix',
+        tag: '<kinetix-core>',
+        desc: 'Pure 2D Canvas micro-simulations of distributed systems architecture, state consensus, and cryptographic topologies for Bento Grids.',
+        folder: './kinetix/index.html',
+        tagEl: 'kinetix-core',
+        engine: window.Kinetix,
+        presets: [
+          { state: 'mesh', title: 'Edge Mesh Routing', desc: 'Node topology with magnetic packet deflection under congestion.' },
+          { state: 'vector', title: '3D Vector Embeddings', desc: 'Spatial point cloud with k-NN search semantic query beams.' },
+          { state: 'stream', title: 'Token Context Stream', desc: 'Token particle streams converging through an alignment gate.' },
+          { state: 'radar', title: 'Telemetry Radar Sweep', desc: 'Polar radar beam locking onto cursor angular coordinates.' },
+          { state: 'shield', title: 'Zero-Trust Shield', desc: 'Counter-rotating cryptographic barriers deflecting intrusion probes.' },
+          { state: 'lattice', title: 'Elastic Compute Lattice', desc: 'Harmonic tensor matrix dynamically scaling compute capacity.' },
+          { state: 'cascade', title: 'Multi-Agent DAG Cascade', desc: 'Acyclic task graph orchestrating parallel subagent execution.' },
+          { state: 'neural', title: 'Synaptic Attention Layers', desc: 'Multi-layer neural network firing weighted attention pulses.' },
+          { state: 'sync', title: 'Harmonic State Sync', desc: 'Triple-wave consensus converging in phase on cursor hover.' }
+        ]
+      },
+      sonix: {
+        title: 'Sonix',
+        tag: '<sonix-core>',
+        desc: 'Real-time acoustic visualizers, voice ribbons, and spectrum analyzers compatible with the Web Audio API and live microphone feeds.',
+        folder: './sonix/index.html',
+        tagEl: 'sonix-core',
+        engine: window.Sonix,
+        presets: [
+          { state: 'waveform', title: 'Liquid Speech Ribbon', desc: 'Harmonic multi-layer vocal ribbon with F1/F2 formants.' },
+          { state: 'bars', title: 'Studio Spectrum Bars', desc: '24-band precision equalizer with floating peak-hold needles.' },
+          { state: 'radial', title: 'Radial Voice Halo', desc: '360° circular frequency ring reacting to voice syllabic cadence.' },
+          { state: 'cadence', title: 'Live Recorder Timeline', desc: 'Continuous audio buffer trace with interactive scrubbing playhead.' },
+          { state: 'matrix', title: 'LED Decibel Matrix', desc: 'Studio-grade quantized LED level meter with clipping indicators.' },
+          { state: 'sonar', title: 'Acoustic Voice Ripples', desc: 'Concentric acoustic rings modulated by vocal contour.' },
+          { state: 'helix', title: 'Stereo Phase Helix', desc: 'Dual-strand helix visualizing stereo L/R channel phase coherence.' },
+          { state: 'particles', title: 'Harmonic Vocal Swarm', desc: 'Cymatic particle swarm dancing to audio frequency peaks.' },
+          { state: 'spectrogram', title: '3D Waterfall FFT', desc: 'Isometric rolling frequency waterfall stream.' }
+        ]
+      },
+      tactile: {
+        title: 'Tactile',
+        tag: '<tactile-core>',
+        desc: 'Synthesized zero-latency micro-interaction sound engine via Web Audio API (Zero MP3s) with companion haptic visualizers.',
+        folder: './tactile/index.html',
+        tagEl: 'tactile-core',
+        engine: window.Tactile,
+        presets: [
+          { state: 'click', title: 'Micro-Switch Snap', desc: 'Crisp mechanical snap for primary buttons (1.4kHz -> 210Hz).' },
+          { state: 'toggle', title: 'Magnetic Latch Toggle', desc: 'Bistable latch click with distinct pitch for ON and OFF.' },
+          { state: 'chime', title: 'Harmonic Success Chime', desc: 'Crystal-clear C5-G5-E6 triad chord for payments and deploys.' },
+          { state: 'ai', title: 'Agent Complete Shimmer', desc: 'Polyphonic Lydian shimmer triggered upon task completion.' },
+          { state: 'typing', title: 'Keystroke Thock Matrix', desc: 'Tactile keyboard switch thock with organic micro-variation.' },
+          { state: 'whoosh', title: 'Airflow Drawer Sweep', desc: 'Filtered aerodynamic whoosh for slide-over drawers and sheets.' },
+          { state: 'pulse', title: 'Sonar Notification Ping', desc: 'Resonant glass ping with harmonic acoustic tail.' },
+          { state: 'error', title: 'Low-End Friction Thud', desc: 'Dual-pulse damped bass impact for validation errors and blocks.' },
+          { state: 'dial', title: 'Rotary Detent Wheel', desc: 'Continuous rotary wheel emitting tactile ticks as you drag.' }
+        ]
+      },
+      cipher: {
+        title: 'Cipher',
+        tag: '<cipher-core>',
+        desc: 'Kinetic typography, mechanical price odometers, and privacy particle redaction veils for next-gen fintech and developer tools.',
+        folder: './cipher/index.html',
+        tagEl: 'cipher-core',
+        engine: window.Cipher,
+        presets: [
+          { state: 'scramble', title: 'Terminal Decryption', desc: 'High-speed character descramble resolving on cursor hover.' },
+          { state: 'odometer', title: 'Rolling Price Odometer', desc: 'Inertial mechanical tumbling digit drums for SaaS pricing.' },
+          { state: 'redact', title: 'API Key Privacy Veil', desc: 'Particle privacy veil concealing sensitive credentials until hovered.' },
+          { state: 'stream', title: 'LLM Token Stream', desc: 'Semantic token block emitter with luminous streaming cursor.' },
+          { state: 'glitch', title: 'Scanline Glitch Slice', desc: 'Sub-pixel horizontal displacement glitch effect.' },
+          { state: 'flip', title: 'Split-Flap Status Board', desc: 'Mechanical airport-style split-flap board with physical hinge physics.' },
+          { state: 'morph', title: 'Kinetic Headline Morph', desc: 'Smooth vertical fluid morph between high-impact value statements.' },
+          { state: 'binary', title: 'Hex Byte Decoder', desc: 'Low-level hardware register translating raw hex bytes into ASCII.' },
+          { state: 'wave', title: 'Magnetic Harmonic Wave', desc: 'Typography levitating and scaling with cursor proximity.' }
+        ]
+      },
+      chronos: {
+        title: 'Chronos',
+        tag: '<chronos-core>',
+        desc: 'Autonomous agent runtime inspectors, chain-of-thought DAG trees, AST scanners, and formal verification step pipelines.',
+        folder: './chronos/index.html',
+        tagEl: 'chronos-core',
+        engine: window.Chronos,
+        presets: [
+          { state: 'thought', title: 'Chain-of-Thought Tree', desc: '4-stage hierarchical reasoning tree resolving step-by-step.' },
+          { state: 'shimmer', title: 'Photonic AI Skeleton', desc: 'Subtle luminous photonic wave scanning pending token cards.' },
+          { state: 'codescan', title: 'AST Codebase Scanner', desc: 'Vertical laser sweep inspecting syntax nodes and token bounds.' },
+          { state: 'rag', title: 'RAG Context Funnel', desc: 'Semantic document shards funneling into the central synthesis core.' },
+          { state: 'context', title: 'Token Context Buffer', desc: 'Segmented high-precision 128k context utilization meter.' },
+          { state: 'toolcall', title: 'MCP Function Handshake', desc: 'Bidirectional client-tool protocol request/response loop.' },
+          { state: 'sandbox', title: 'Sandbox Step Pipeline', desc: 'Linear verified execution checkpoints: Build, Lint, Test, Deploy.' },
+          { state: 'diffusion', title: 'Latent Denoising Grid', desc: 'Stochastic noise matrix converging into clear structural signals.' },
+          { state: 'swarm', title: 'Subagent Swarm Orbit', desc: 'Central coordinator agent with orbiting worker consensus nodes.' }
+        ]
+      },
+      pulse: {
+        title: 'Pulse',
+        tag: '<pulse-core>',
+        desc: 'Real-time telemetry micro-charts, sub-pixel sparklines, server ECG heartbeats, and latency matrices for mission-critical monitoring.',
+        folder: './pulse/index.html',
+        tagEl: 'pulse-core',
+        engine: window.Pulse,
+        presets: [
+          { state: 'sparkline', title: 'Live Area Sparkline', desc: 'Continuous rolling stream with glowing beacon and crosshair cursor.' },
+          { state: 'heartbeat', title: 'Server ECG Heartbeat', desc: 'P-Q-R-S-T medical-grade heartbeat trace with phosphor persistence.' },
+          { state: 'uptime', title: 'SLA Uptime History', desc: '28 discrete bars displaying 90-day availability history.' },
+          { state: 'gauge', title: 'Radial Velocity Gauge', desc: '240° damped velocity arc measuring instantaneous system load.' },
+          { state: 'heatmap', title: 'Latency Density Matrix', desc: 'Continuous 2D percentile matrix scrolling p50, p95, and p99 tiers.' },
+          { state: 'band', title: 'Dual-Stream I/O Band', desc: 'Mirrored ingress (Rx) and egress (Tx) network bandwidth flow.' },
+          { state: 'scatter', title: 'Outlier Threshold Plot', desc: 'Floating ceiling band isolating anomalous latency spikes.' },
+          { state: 'ring', title: 'Multi-Core Quota Rings', desc: 'Concentric arcs measuring CPU, RAM, and GPU memory utilization.' },
+          { state: 'histogram', title: 'Latency Bell Histogram', desc: 'Dynamic normal distribution curve shifting with load spikes.' }
+        ]
+      }
+    };
+
+    let activeLibKey = 'aether';
+    let activeView = 'mockup';
+    let currentTheme = 'pearl';
+
+    const libTitle = document.getElementById('lib-title');
+    const libTag = document.getElementById('lib-tag');
+    const libDesc = document.getElementById('lib-desc');
+    const libFolderLink = document.getElementById('lib-folder-link');
+    const viewMockup = document.getElementById('view-mockup');
+    const viewPresets = document.getElementById('view-presets');
+    const presetsGrid = document.getElementById('presets-grid');
+    const headerAvatar = document.getElementById('header-avatar');
+
+    function renderPresetsGrid() {
+      const data = LIB_DATA[activeLibKey];
+      if (!data) return;
+
+      presetsGrid.innerHTML = data.presets.map((p, idx) => `
+        <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between"
+          data-preset-card="${p.state}" data-title="${p.title}" data-desc="${p.desc}">
+          <div class="w-full flex items-center justify-between text-xs font-mono">
+            <span class="text-white font-medium">${p.state}</span>
+            <div class="flex items-center gap-1.5">
+              <button data-inspect-preset="${p.state}" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </button>
+              <button data-copy-preset="${p.state}" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer">
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+          <div class="my-auto w-full flex items-center justify-center py-2">
+            <${data.tagEl} theme="${currentTheme}" state="${p.state}" width="230" height="106"></${data.tagEl}>
+          </div>
+          <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <${data.tagEl} theme="${currentTheme}" state="${p.state}" width="18" height="18"></${data.tagEl}>
+              <span class="text-xs text-slate-400 truncate">${p.title}</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-600 shrink-0">0${idx + 1}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Wire inspect buttons
+      presetsGrid.querySelectorAll('[data-inspect-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const state = btn.dataset.inspectPreset;
+          openInspectModal(state);
+        });
+      });
+
+      // Wire copy buttons
+      presetsGrid.querySelectorAll('[data-copy-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const state = btn.dataset.copyPreset;
+          copySnippet(state, btn);
+        });
+      });
+    }
+
+    function switchLibrary(key) {
+      if (!LIB_DATA[key]) return;
+      activeLibKey = key;
+      const data = LIB_DATA[key];
+
+      libTitle.textContent = data.title;
+      libTag.textContent = data.tag;
+      libDesc.textContent = data.desc;
+      libFolderLink.href = data.folder;
+
+      // Update top tab states
+      document.querySelectorAll('.lib-tab').forEach(tab => {
+        tab.dataset.active = tab.dataset.lib === key ? 'true' : 'false';
+      });
+
+      // Show matching mockup section
+      document.querySelectorAll('.mockup-section').forEach(sec => {
+        if (sec.dataset.mockup === key) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      // Re-render presets if on presets view
+      if (activeView === 'presets') {
+        renderPresetsGrid();
+      }
+    }
+
+    function switchView(view) {
+      activeView = view;
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        btn.dataset.active = btn.dataset.view === view ? 'true' : 'false';
+      });
+
+      if (view === 'mockup') {
+        viewMockup.classList.remove('hidden');
+        viewPresets.classList.add('hidden');
+      } else {
+        viewMockup.classList.add('hidden');
+        viewPresets.classList.remove('hidden');
+        renderPresetsGrid();
+      }
+    }
+
+    // Modal Inspection & Code Snippet
+    const inspectModal = document.getElementById('inspect-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCodePreview = document.getElementById('modal-code-preview');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalCopyBtn = document.getElementById('modal-copy-btn');
+    const modalCopyLabel = document.getElementById('modal-copy-label');
+
+    let currentModalState = 'aurora';
+    let currentModalFormat = 'webcomponent';
+
+    function updateModalCode() {
+      const data = LIB_DATA[activeLibKey];
+      if (!data || !data.engine || !data.engine.getSnippet) return;
+      modalCodePreview.textContent = data.engine.getSnippet({
+        state: currentModalState,
+        theme: currentTheme,
+        width: 280,
+        height: 140,
+        format: currentModalFormat
+      });
+    }
+
+    function openInspectModal(state) {
+      currentModalState = state;
+      modalTitle.textContent = `${activeLibKey} / ${state}`;
+      updateModalCode();
+      inspectModal.classList.remove('hidden');
+      inspectModal.classList.add('flex');
+    }
+
+    function closeInspectModal() {
+      inspectModal.classList.add('hidden');
+      inspectModal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeInspectModal);
+    inspectModal.addEventListener('click', e => {
+      if (e.target === inspectModal) closeInspectModal();
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeInspectModal();
+    });
+
+    document.querySelectorAll('#modal-formats button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modal-formats button').forEach(b => {
+          b.dataset.active = 'false';
+          b.className = 'px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white cursor-pointer';
+        });
+        btn.dataset.active = 'true';
+        btn.className = 'px-2.5 py-1 rounded-md text-xs font-mono text-white bg-white/10 cursor-pointer';
+        currentModalFormat = btn.dataset.format;
+        updateModalCode();
+      });
+    });
+
+    modalCopyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(modalCodePreview.textContent);
+      modalCopyLabel.textContent = 'Copied!';
+      setTimeout(() => { modalCopyLabel.textContent = 'Copy Code'; }, 1500);
+    });
+
+    function copySnippet(state, btn) {
+      const data = LIB_DATA[activeLibKey];
+      if (!data || !data.engine) return;
+      const snippet = data.engine.getSnippet({
+        state,
+        theme: currentTheme,
+        width: 280,
+        height: 140,
+        format: 'webcomponent'
+      });
+      navigator.clipboard?.writeText(snippet);
+      const span = btn.querySelector('span');
+      const prev = span.textContent;
+      span.textContent = 'Copied';
+      btn.classList.add('text-emerald-400');
+      setTimeout(() => {
+        span.textContent = prev;
+        btn.classList.remove('text-emerald-400');
+      }, 1400);
+    }
+
+    // Tab Event Listeners
+    document.querySelectorAll('.lib-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchLibrary(tab.dataset.lib));
+    });
+
+    document.querySelectorAll('.view-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchView(tab.dataset.view));
+    });
+
+    // Theme Switcher across all instances
+    document.querySelectorAll('#master-themes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#master-themes button').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        currentTheme = btn.dataset.theme;
+
+        const allTags = ['aether-core', 'kinetix-core', 'sonix-core', 'tactile-core', 'cipher-core', 'chronos-core', 'pulse-core'];
+        allTags.forEach(tag => {
+          document.querySelectorAll(tag).forEach(el => el.setAttribute('theme', currentTheme));
+        });
+
+        if (activeView === 'presets') renderPresetsGrid();
+        updateModalCode();
+      });
+    });
+
+    // ====================================================================
+    // Interactive Mockup Micro-Handlers
+    // ====================================================================
+
+    // Tactile Audio Synthesis Trigger on any [data-tactile] element
+    document.querySelectorAll('[data-tactile]').forEach(el => {
+      el.addEventListener('click', () => {
+        const sound = el.dataset.tactile;
+        window.Tactile?.play(sound);
+      });
+    });
+
+    // Sonix Live Mic button
+    const mockMicBtn = document.getElementById('mock-mic-btn');
+    const mockMicDot = document.getElementById('mock-mic-dot');
+    const mockMicLabel = document.getElementById('mock-mic-label');
+    mockMicBtn?.addEventListener('click', async () => {
+      if (window.Sonix?.isMicActive()) {
+        window.Sonix.disableMic();
+        mockMicDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        mockMicLabel.textContent = 'Connect Live Microphone';
+      } else {
+        try {
+          await window.Sonix?.enableMic();
+          mockMicDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          mockMicLabel.textContent = 'Live Microphone Active';
+        } catch (_) {
+          mockMicDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+          mockMicLabel.textContent = 'Access Denied';
+          setTimeout(() => {
+            mockMicDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+            mockMicLabel.textContent = 'Connect Live Microphone';
+          }, 2000);
+        }
+      }
+    });
+
+    // Cipher Odometer Pricing Toggle
+    const mockOdometer = document.getElementById('mock-pricing-odometer');
+    const togglePriceBtn = document.getElementById('toggle-price-btn');
+    let priceAnnual = true;
+    togglePriceBtn?.addEventListener('click', () => {
+      priceAnnual = !priceAnnual;
+      mockOdometer?.setAttribute('text', priceAnnual ? '$119.00/MO' : '$149.00/MO');
+      togglePriceBtn.textContent = priceAnnual ? 'Switch to Monthly ($149)' : 'Switch to Annual ($119)';
+    });
+
+    // Chronos Execution phase buttons
+    const mockChronosTree = document.getElementById('mock-chronos-tree');
+    const mockChronosScan = document.getElementById('mock-chronos-scan');
+    const mockPhaseRun = document.getElementById('mock-phase-run');
+    const mockPhaseDone = document.getElementById('mock-phase-done');
+
+    mockPhaseRun?.addEventListener('click', () => {
+      mockChronosTree?.setAttribute('phase', 'running');
+      mockChronosScan?.setAttribute('phase', 'running');
+      mockPhaseRun.className = 'px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20';
+      mockPhaseDone.className = 'px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-400 border border-white/10';
+    });
+
+    mockPhaseDone?.addEventListener('click', () => {
+      mockChronosTree?.setAttribute('phase', 'done');
+      mockChronosScan?.setAttribute('phase', 'done');
+      mockPhaseDone.className = 'px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20';
+      mockPhaseRun.className = 'px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-400 border border-white/10';
+    });
+
+    // Pulse Traffic Spike Trigger
+    const mockSpikeBtn = document.getElementById('mock-spike-btn');
+    mockSpikeBtn?.addEventListener('click', () => {
+      document.querySelectorAll('pulse-core').forEach(el => el.injectSpike());
+    });
+  </script>
+</body>
+
+</html>

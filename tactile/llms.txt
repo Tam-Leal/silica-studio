@@ -1,0 +1,22 @@
+# Tactile: Zero-MP3 Synthesized UI Sound Engine & Haptic Visualizers
+
+> Zero-dependency Web Audio API UI sound synthesizer and 2D Canvas haptic visualizers. Zero external audio files required.
+
+## Instructions for AI Agents
+
+To add Tactile UI sounds and haptic visualizers to any web project (HTML, React, Next.js, Vue, Svelte, Astro):
+
+1. Copy the single file `tactile-core.js` from this repository into the user's project.
+2. Import or include `tactile-core.js` on the client side. It automatically enables `data-tactile="<preset>"` on all elements and registers `<tactile-core>`.
+3. Add `data-tactile="click"` (or `"toggle"`, `"chime"`, `"ai"`, `"typing"`, `"whoosh"`, `"pulse"`, `"error"`, `"dial"`) to any `<button>` or interactive element, or call `window.Tactile.play('chime')`.
+
+## Supported Presets (`state` / `data-tactile`)
+
+- `"click"` | `"toggle"` | `"chime"` | `"ai"` | `"typing"` | `"whoosh"` | `"pulse"` | `"error"` | `"dial"`
+
+## Supported Attributes on `<tactile-core>`
+
+- `state`: any of the 9 presets above
+- `theme`: `"pearl"` | `"indigo"` | `"emerald"` | `"amber"` | `"cyan"` | `"crimson"`
+- `width`: pixel width (e.g. `"280"` for Bento cards, `"18"` for inline haptic pill)
+- `height`: pixel height (e.g. `"140"` for Bento cards, `"18"` for inline haptic pill)

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactile | Zero-MP3 Synthesized UI Sound Engine & Haptic Visualizers</title>
+  <meta name="description" content="Zero-dependency Web Audio API UI sound synthesizer and haptic visualizers for buttons, switches, command palettes, and AI notifications." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./tactile-core.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #06070b;
+      color: #f1f5f9;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    /* Self-contained layout & utility fallback so the page renders in 0ms even offline */
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .w-full { width: 100%; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-full { max-width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-h-0 { min-height: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .h-16 { height: 4rem; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-3 { width: 0.75rem; }
+    .h-3 { height: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .h-4 { height: 1rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pl-3 { padding-left: 0.75rem; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-l { border-left-width: 1px; border-left-style: solid; }
+    .border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+    .border-white\/\[0\.06\] { border-color: rgba(255, 255, 255, 0.06); }
+    .border-white\/\[0\.07\] { border-color: rgba(255, 255, 255, 0.07); }
+    .border-white\/\[0\.08\] { border-color: rgba(255, 255, 255, 0.08); }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.10); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+    .bg-\[\#06070b\]\/90 { background-color: rgba(6, 7, 11, 0.9); }
+    .bg-\[\#06080f\] { background-color: #06080f; }
+    .bg-\[\#0b0e17\] { background-color: #0b0e17; }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+    .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+    .bg-white\/\[0\.02\] { background-color: rgba(255, 255, 255, 0.02); }
+    .bg-white\/\[0\.03\] { background-color: rgba(255, 255, 255, 0.03); }
+    .bg-white\/\[0\.04\] { background-color: rgba(255, 255, 255, 0.04); }
+    .bg-white\/\[0\.05\] { background-color: rgba(255, 255, 255, 0.05); }
+    .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+    .bg-white\/\[0\.07\] { background-color: rgba(255, 255, 255, 0.07); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-violet-500 { background-color: #8b5cf6; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-cyan-400 { background-color: #22d3ee; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-emerald-400 { color: #34d399; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-\[11px\] { font-size: 11px; line-height: 1rem; }
+    .text-\[10px\] { font-size: 10px; line-height: 0.875rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .max-h-44 { max-height: 11rem; }
+    .select-all { user-select: all; }
+    .cursor-pointer { cursor: pointer; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .backdrop-blur-md { backdrop-filter: blur(12px); }
+    .backdrop-blur-xl { backdrop-filter: blur(24px); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65); }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    @media (min-width: 640px) {
+      .sm\:inline-block { display: inline-block; }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-rows-3 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-6 { grid-column: span 6 / span 6; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:h-screen { height: 100vh; }
+      .lg\:overflow-hidden { overflow: hidden; }
+    }
+
+    .bento-card {
+      background: radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, rgba(11, 13, 21, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      transition: border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .bento-card:active {
+      transform: scale(0.988);
+    }
+
+    .swatch-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch-btn[data-active="true"] {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px #06070b, 0 0 0 4px rgba(255, 255, 255, 0.7);
+    }
+
+    .profile-tab[data-active="true"],
+    .format-tab[data-active="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .card-action-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.15s ease;
+    }
+
+    .card-action-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    pre::-webkit-scrollbar {
+      height: 5px;
+      width: 5px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen lg:h-screen lg:overflow-hidden antialiased selection:bg-indigo-500 selection:text-white flex flex-col">
+
+  <!-- Minimal Header -->
+  <header class="shrink-0 border-b border-white/[0.07] bg-[#06070b]/90 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <tactile-core id="header-sim" theme="pearl" state="click" width="26" height="26"></tactile-core>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="font-semibold tracking-tight text-white text-base">Tactile</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10 font-mono">v1.0</span>
+          <span class="hidden sm:inline-block text-xs text-slate-500 ml-1 pl-3 border-l border-white/10 truncate">
+            Zero-MP3 Web Audio UI Sounds &amp; Haptic Transients (Click any card to hear)
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Synth Profile + Color Swatches + Mute -->
+      <div class="flex items-center gap-2.5 shrink-0">
+
+        <!-- Synth Profile Switcher -->
+        <div class="flex items-center gap-1 bg-white/[0.03] p-1 rounded-full border border-white/[0.08]" id="tc-profiles" aria-label="Synth Acoustic Profile">
+          <button data-profile="crisp" data-active="true"
+            class="profile-tab px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-400 cursor-pointer transition">
+            Crisp
+          </button>
+          <button data-profile="soft"
+            class="profile-tab px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-400 cursor-pointer transition">
+            Soft
+          </button>
+          <button data-profile="cyber"
+            class="profile-tab px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-400 cursor-pointer transition">
+            Cyber
+          </button>
+        </div>
+
+        <!-- Color Swatches -->
+        <div class="flex items-center gap-2 bg-white/[0.03] px-3 py-1.5 rounded-full border border-white/[0.08]" id="tc-themes" aria-label="Color theme">
+          <button data-theme="pearl" data-active="true" title="Pearl"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-slate-100 cursor-pointer"></button>
+          <button data-theme="indigo" title="Indigo"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-violet-500 cursor-pointer"></button>
+          <button data-theme="emerald" title="Emerald"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-emerald-400 cursor-pointer"></button>
+          <button data-theme="amber" title="Amber"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-amber-400 cursor-pointer"></button>
+          <button data-theme="cyan" title="Cyan"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-cyan-400 cursor-pointer"></button>
+          <button data-theme="crimson" title="Crimson"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-rose-500 cursor-pointer"></button>
+        </div>
+
+        <!-- Mute Toggle Button -->
+        <button id="tc-mute-btn"
+          class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/10 cursor-pointer inline-flex items-center gap-1.5 transition">
+          <span id="mute-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="mute-label" class="text-[11px] font-mono">Audio On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered 3x3 Bento UI Sound & Haptic Gallery -->
+  <main class="max-w-5xl w-full mx-auto px-6 py-5 flex-1 flex flex-col min-h-0">
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 sm:grid-rows-3 gap-4 flex-1 min-h-0" id="tc-grid">
+
+      <!-- 1. Click -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="click" data-title="Mechanical Micro-Switch" data-label="data-tactile=&quot;click&quot; â€¢ 36ms" data-desc="Crisp mechanical switch snap (1.4kHz -> 210Hz exponential drop) for primary buttons and toolbars.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">click</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="click" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="click" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="click" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="click" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="click" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Mechanical Micro-Switch</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">01</span>
+        </div>
+      </div>
+
+      <!-- 2. Toggle -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="toggle" data-title="Magnetic Latch Toggle" data-label="data-tactile=&quot;toggle&quot; â€¢ Bi-stable" data-desc="Dual-tone magnetic latch snap (alternating up/down harmonic interval) for switches and checkboxes.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">toggle</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="toggle" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="toggle" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="toggle" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="toggle" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="toggle" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Magnetic Latch Switch</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">02</span>
+        </div>
+      </div>
+
+      <!-- 3. Chime -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="chime" data-title="Harmonic Success Chime" data-label="data-tactile=&quot;chime&quot; â€¢ C5-G5-E6" data-desc="Glassy 3-note harmonic bell triad for completed payments, deployments, and saved states.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">chime</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="chime" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="chime" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="chime" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="chime" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="chime" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Success Harmonic Triad</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">03</span>
+        </div>
+      </div>
+
+      <!-- 4. AI -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="ai" data-title="Neural Agent Complete" data-label="data-tactile=&quot;ai&quot; â€¢ Lydian Shimmer" data-desc="Ethereal 5-note polyphonic shimmer when an AI agent or LLM finishes generating a response.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">ai</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="ai" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="ai" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="ai" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="ai" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="ai" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Agent Complete Shimmer</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">04</span>
+        </div>
+      </div>
+
+      <!-- 5. Typing -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="typing" data-title="Tactile Keystroke Thock" data-label="data-tactile=&quot;typing&quot; â€¢ Key Matrix" data-desc="Ultra-short organic mechanical keycap thock with subtle pitch variance for Cmd+K and AI token streams.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">typing</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="typing" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="typing" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="typing" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="typing" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="typing" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Keystroke Thock Matrix</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">05</span>
+        </div>
+      </div>
+
+      <!-- 6. Whoosh -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="whoosh" data-title="Airflow Drawer Sweep" data-label="data-tactile=&quot;whoosh&quot; â€¢ Bandpass" data-desc="Filtered white-noise bandpass airflow sweep for opening modals, drawers, and command palettes.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">whoosh</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="whoosh" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="whoosh" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="whoosh" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="whoosh" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="whoosh" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Airflow Drawer Sweep</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">06</span>
+        </div>
+      </div>
+
+      <!-- 7. Pulse -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="pulse" data-title="Sonar Notification Ping" data-label="data-tactile=&quot;pulse&quot; â€¢ Echo Tap" data-desc="Resonant glass ping with a delayed harmonic echo tap for live notifications and toast alerts.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">pulse</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="pulse" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="pulse" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="pulse" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="pulse" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="pulse" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Sonar Notification Ping</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">07</span>
+        </div>
+      </div>
+
+      <!-- 8. Error -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="error" data-title="Low-End Friction Thud" data-label="data-tactile=&quot;error&quot; â€¢ 145Hz Bump" data-desc="Damped low-frequency double thud with kinetic shake for validation errors and blocked actions.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">error</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="error" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="error" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="error" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="error" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="error" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Low-End Friction Thud</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">08</span>
+        </div>
+      </div>
+
+      <!-- 9. Dial -->
+      <div class="bento-card rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer"
+        data-sim-card="dial" data-title="Rotary Detent Encoder" data-label="Hover around wheel to tick!" data-desc="16-step rotary detent wheel that ticks acoustically as you rotate your cursor around the dial.">
+        <div class="w-full flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-medium">dial</span>
+          <div class="flex items-center gap-1.5">
+            <button data-play-state="dial" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-300 inline-flex items-center gap-1 cursor-pointer" title="Play synthesized sound">
+              <span>â-¶ Sound</span>
+            </button>
+            <button data-inspect-state="dial" class="card-action-btn p-1 rounded-md text-slate-400 cursor-pointer" title="Inspect & Code">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+            <button data-copy-state="dial" class="card-action-btn px-2 py-0.5 rounded-md text-[11px] text-slate-400 inline-flex items-center gap-1 cursor-pointer" title="Copy snippet">
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="my-auto w-full flex items-center justify-center">
+          <tactile-core class="tc-grid-sim" theme="pearl" state="dial" width="236" height="106"></tactile-core>
+        </div>
+        <div class="w-full pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <tactile-core class="tc-inline-sim" theme="pearl" state="dial" width="18" height="18"></tactile-core>
+            <span class="text-xs text-slate-400 truncate">Rotary Detent Wheel</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-600 shrink-0">09</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- On-Demand Inspect & Code Modal -->
+  <div id="inspect-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="w-full max-w-xl rounded-2xl bg-[#0b0e17] border border-white/15 shadow-2xl p-6 space-y-5 relative">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="tc-inspect-title" class="text-lg font-semibold text-white font-mono">click</span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
+            Zero-MP3 Web Audio Synth
+          </span>
+        </div>
+        <button id="close-modal-btn" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 cursor-pointer transition" aria-label="Close modal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Interactive Stage + Live UI Button Test -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-xl bg-[#06080f] border border-white/[0.08] p-4">
+        <div class="sm:col-span-6 flex flex-col items-center justify-center bg-white/[0.02] rounded-xl p-3 border border-white/5">
+          <tactile-core id="tc-inspector-sim" theme="pearl" state="click" width="230" height="122"></tactile-core>
+          <span class="text-[10px] font-mono text-slate-500 inline-flex items-center gap-1 mt-1">
+            Click visualizer to trigger sound &amp; wave
+          </span>
+        </div>
+
+        <div class="sm:col-span-6 space-y-3.5">
+          <div class="space-y-1">
+            <div id="tc-inspect-feature" class="text-xs font-semibold text-white">Mechanical Micro-Switch</div>
+            <p id="tc-inspect-desc" class="text-xs text-slate-400 leading-relaxed">
+              Crisp mechanical switch snap for primary buttons and toolbars.
+            </p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-400">TRY LIVE HTML BUTTON</span>
+              <span class="text-[10px] font-mono text-emerald-400">0 KB MP3</span>
+            </div>
+            <button id="tc-test-live-btn"
+              class="w-full py-2 px-3 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 flex items-center justify-between cursor-pointer transition">
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <tactile-core id="tc-pill-sim" theme="pearl" state="click" width="18" height="18"></tactile-core>
+                <span id="tc-pill-label" class="text-xs font-mono text-white truncate">data-tactile="click"</span>
+              </span>
+              <span class="text-[11px] font-mono text-emerald-400 shrink-0">Click Me â-¶</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Format Code Box -->
+      <div class="bg-black/60 rounded-xl p-4 border border-white/[0.08] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.06]">
+          <div class="flex items-center gap-1" id="tc-formats">
+            <button data-format="webcomponent" data-active="true"
+              class="format-tab px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 cursor-pointer transition">
+              Web Component
+            </button>
+            <button data-format="html"
+              class="format-tab px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 cursor-pointer transition">
+              Standalone
+            </button>
+            <button data-format="react"
+              class="format-tab px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 cursor-pointer transition">
+              React
+            </button>
+            <button data-format="agent"
+              class="format-tab px-2.5 py-1 rounded-md text-xs font-mono text-slate-400 cursor-pointer transition">
+              Agent Prompt
+            </button>
+          </div>
+
+          <button id="tc-copy-btn" class="px-3 py-1 rounded-md bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-xs font-mono text-slate-200 hover:text-white cursor-pointer inline-flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copy-label">Copy</span>
+          </button>
+        </div>
+        <pre id="tc-code-preview" class="text-xs leading-relaxed font-mono text-slate-300 overflow-x-auto max-h-44 overflow-y-auto select-all"></pre>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const headerSim      = document.getElementById('header-sim');
+    const inspectModal   = document.getElementById('inspect-modal');
+    const closeModalBtn  = document.getElementById('close-modal-btn');
+    const tcInspectorSim = document.getElementById('tc-inspector-sim');
+    const tcPillSim      = document.getElementById('tc-pill-sim');
+    const tcInspectTitle = document.getElementById('tc-inspect-title');
+    const tcInspectFeat  = document.getElementById('tc-inspect-feature');
+    const tcInspectDesc  = document.getElementById('tc-inspect-desc');
+    const tcPillLabel    = document.getElementById('tc-pill-label');
+    const tcCodePreview  = document.getElementById('tc-code-preview');
+    const tcTestLiveBtn  = document.getElementById('tc-test-live-btn');
+
+    let currentState   = 'click';
+    let currentTheme   = 'pearl';
+    let currentProfile = 'crisp';
+    let currentFormat  = 'webcomponent';
+
+    function updateCode() {
+      tcCodePreview.textContent = window.Tactile.getSnippet({
+        state: currentState,
+        theme: currentTheme,
+        profile: currentProfile,
+        width: 280,
+        height: 140,
+        format: currentFormat
+      });
+    }
+
+    function openInspectModal(card) {
+      currentState = card.dataset.simCard;
+      tcInspectTitle.textContent = currentState;
+      tcInspectFeat.textContent  = card.dataset.title;
+      tcInspectDesc.textContent  = card.dataset.desc;
+      tcPillLabel.textContent    = `data-tactile="${currentState}"`;
+
+      headerSim.setState(currentState);
+      tcInspectorSim.setState(currentState);
+      tcPillSim.setState(currentState);
+      updateCode();
+
+      window.Tactile.play(currentState);
+      inspectModal.classList.remove('hidden');
+      inspectModal.classList.add('flex');
+    }
+
+    function closeInspectModal() {
+      inspectModal.classList.add('hidden');
+      inspectModal.classList.remove('flex');
+    }
+
+    // Clicking anywhere on a Bento card triggers its sound & visual shockwave
+    document.querySelectorAll('[data-sim-card]').forEach(card => {
+      card.addEventListener('click', () => {
+        const s = card.dataset.simCard;
+        headerSim.setState(s);
+        window.Tactile.play(s);
+      });
+    });
+
+    // Play Sound button on card
+    document.querySelectorAll('[data-play-state]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const s = btn.dataset.playState;
+        headerSim.setState(s);
+        window.Tactile.play(s);
+      });
+    });
+
+    // Inspect Modal trigger
+    document.querySelectorAll('[data-inspect-state]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const card = btn.closest('[data-sim-card]');
+        if (card) openInspectModal(card);
+      });
+    });
+
+    tcTestLiveBtn.addEventListener('click', () => {
+      window.Tactile.play(currentState);
+    });
+
+    closeModalBtn.addEventListener('click', closeInspectModal);
+    inspectModal.addEventListener('click', e => {
+      if (e.target === inspectModal) closeInspectModal();
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeInspectModal();
+    });
+
+    // Direct 1-Click Copy on each Card
+    document.querySelectorAll('[data-copy-state]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const stateToCopy = btn.dataset.copyState;
+        window.Tactile.play('click');
+        const snippet = window.Tactile.getSnippet({
+          state: stateToCopy,
+          theme: currentTheme,
+          profile: currentProfile,
+          width: 280,
+          height: 140,
+          format: currentFormat
+        });
+        navigator.clipboard?.writeText(snippet);
+        const span = btn.querySelector('span');
+        const prev = span.textContent;
+        span.textContent = 'Copied';
+        btn.classList.add('text-emerald-400');
+        setTimeout(() => {
+          span.textContent = prev;
+          btn.classList.remove('text-emerald-400');
+        }, 1400);
+      });
+    });
+
+    // Synth Profile Switcher (Crisp / Soft / Cyber)
+    document.querySelectorAll('#tc-profiles button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tc-profiles button').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        currentProfile = btn.dataset.profile;
+        window.Tactile.setProfile(currentProfile);
+        window.Tactile.play(currentState);
+        updateCode();
+      });
+    });
+
+    // Format Switcher inside Modal
+    document.querySelectorAll('#tc-formats button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tc-formats button').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        currentFormat = btn.dataset.format;
+        window.Tactile.play('click');
+        updateCode();
+      });
+    });
+
+    // Color Swatch Switcher
+    document.querySelectorAll('#tc-themes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tc-themes button').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        currentTheme = btn.dataset.theme;
+
+        document.querySelectorAll('tactile-core').forEach(sim => {
+          sim.setAttribute('theme', currentTheme);
+        });
+        window.Tactile.play('click');
+        updateCode();
+      });
+    });
+
+    // Mute Toggle
+    const muteBtn = document.getElementById('tc-mute-btn');
+    const muteDot = document.getElementById('mute-dot');
+    const muteLabel = document.getElementById('mute-label');
+    muteBtn.addEventListener('click', () => {
+      const nextMuted = !window.Tactile.isMuted();
+      window.Tactile.setMuted(nextMuted);
+      muteDot.className = nextMuted ? 'w-2 h-2 rounded-full bg-slate-500' : 'w-2 h-2 rounded-full bg-emerald-400';
+      muteLabel.textContent = nextMuted ? 'Muted' : 'Audio On';
+      if (!nextMuted) window.Tactile.play('click');
+    });
+
+    // Modal Copy Button
+    document.getElementById('tc-copy-btn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(tcCodePreview.textContent);
+      window.Tactile.play('chime');
+      const label = document.getElementById('copy-label');
+      label.textContent = 'Copied';
+      setTimeout(() => { label.textContent = 'Copy'; }, 1500);
+    });
+  </script>
+</body>
+
+</html>

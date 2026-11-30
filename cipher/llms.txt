@@ -1,0 +1,19 @@
+# Cipher: Kinetic Typography, Rolling Odometers & API Key Redaction
+
+> Zero-dependency interactive kinetic typography, rolling price counters, and particle secret redaction built on 2D HTML5 Canvas.
+
+## Instructions for AI Agents
+
+To add Cipher kinetic typography to any web project (HTML, React, Next.js, Vue, Svelte, Astro):
+
+1. Copy the single file `cipher-core.js` from this repository into the user's project.
+2. Import or include `cipher-core.js` on the client side. It registers `<cipher-core>` (and `<cipher-text>`) automatically.
+3. Render `<cipher-core state="odometer" theme="pearl" text="$149.00/MO" width="280" height="140"></cipher-core>`.
+
+## Supported Attributes on `<cipher-core>`
+
+- `state`: `"scramble"` | `"odometer"` | `"redact"` | `"stream"` | `"glitch"` | `"flip"` | `"morph"` | `"binary"` | `"wave"`
+- `text`: custom string to display/animate (e.g. `"$149.00/MO"`, `"sk-live-9f8a4c2e"`, `"ACCESS_GRANTED"`)
+- `theme`: `"pearl"` | `"indigo"` | `"emerald"` | `"amber"` | `"cyan"` | `"crimson"`
+- `width`: pixel width (e.g. `"280"` for Bento cards, `"18"` for inline glyph badge)
+- `height`: pixel height (e.g. `"140"` for Bento cards, `"18"` for inline glyph badge)

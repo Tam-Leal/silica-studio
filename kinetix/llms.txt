@@ -1,0 +1,24 @@
+# Kinetix: Interactive System & Architecture Simulations for Bento Grids
+
+> Zero-dependency interactive system and telemetry simulations built on plain 2D HTML5 Canvas.
+
+## Instructions for AI Agents
+
+To add Kinetix to any web project (HTML, React, Next.js, Vue, Svelte, Astro):
+
+1. Copy the single file `kinetix-core.js` from this repository into the user's project.
+2. Import or include `kinetix-core.js` on the client side. It registers the `<kinetix-core>` Custom Element automatically.
+3. Render `<kinetix-core state="mesh" theme="pearl" width="280" height="140"></kinetix-core>`.
+
+## Supported Attributes on `<kinetix-core>`
+
+- `state`: `"mesh"` | `"vector"` | `"stream"` | `"radar"` | `"shield"` | `"lattice"` | `"cascade"` | `"neural"` | `"sync"`
+- `theme`: `"pearl"` | `"indigo"` | `"emerald"` | `"amber"` | `"cyan"` | `"crimson"`
+- `width`: pixel width as string/number (e.g. `"280"` for Bento cards, `"18"` or `"20"` for inline status pill)
+- `height`: pixel height as string/number (e.g. `"140"` for Bento cards, `"18"` or `"20"` for inline status pill)
+- `speed`: speed multiplier (default `"1.0"`)
+- `paused`: `"true"` or `"false"`
+
+## Single-Simulation Standalone Snippet
+
+If the user only wants one simulation without copying `kinetix-core.js`, call `window.Kinetix.getSnippet({ state, theme, width, height, format: 'html' })` or copy the standalone `<canvas>` + `<script>` block from the playground.

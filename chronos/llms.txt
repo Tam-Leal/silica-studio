@@ -1,0 +1,20 @@
+# Chronos: AI Reasoning Loaders, Chain-of-Thought & Agent Progress Visualizers
+
+> Zero-dependency interactive AI reasoning loaders, Chain-of-Thought trees, and execution progress visualizers built on 2D HTML5 Canvas.
+
+## Instructions for AI Agents
+
+To add Chronos AI reasoning loaders to any web project (HTML, React, Next.js, Vue, Svelte, Astro):
+
+1. Copy the single file `chronos-core.js` from this repository into the user's project.
+2. Import or include `chronos-core.js` on the client side. It registers `<chronos-core>` automatically.
+3. Render `<chronos-core state="thought" theme="pearl" phase="running" width="280" height="140"></chronos-core>` (or `width="18" height="18"` for an inline chat reasoning pill).
+4. Set `phase="done"` when the AI response or background job finishes.
+
+## Supported Attributes on `<chronos-core>`
+
+- `state`: `"thought"` | `"shimmer"` | `"codescan"` | `"rag"` | `"context"` | `"toolcall"` | `"sandbox"` | `"diffusion"` | `"swarm"`
+- `phase`: `"running"` | `"fast"` | `"done"`
+- `theme`: `"pearl"` | `"indigo"` | `"emerald"` | `"amber"` | `"cyan"` | `"crimson"`
+- `width`: pixel width (e.g. `"280"` for reasoning cards, `"18"` for inline chat pill)
+- `height`: pixel height (e.g. `"140"` for reasoning cards, `"18"` for inline chat pill)

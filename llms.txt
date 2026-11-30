@@ -1,0 +1,40 @@
+# Silica Studio: 7 Zero-Dependency Canvas 2D & Web Audio UI Engines
+
+> A suite of 7 lightweight, standalone Web Component engines built entirely on plain HTML5 Canvas 2D and the Web Audio API. Zero dependencies, 0 KB Three.js, works in any web framework (Vanilla HTML, React, Next.js, Vue, Svelte, Astro).
+
+## The 7 Engines
+
+1. **Aether (`<aether-core>`)**: Volumetric ambient backdrops, liquid auroras, 3D horizon grids, and spotlights for Hero sections and login backdrops.
+   - States: `aurora`, `horizon`, `spotlight`, `starfield`, `topography`, `vortex`, `matrix`, `caustics`, `nebula`
+   - File: `aether/aether-core.js`
+
+2. **Kinetix (`<kinetix-core>`)**: System architecture simulations, packet routing mesh, 3D vector embeddings, and DAG execution cascades for Bento Grids.
+   - States: `mesh`, `vector`, `stream`, `radar`, `shield`, `lattice`, `cascade`, `neural`, `sync`
+   - File: `kinetix/kinetix-core.js`
+
+3. **Sonix (`<sonix-core>`)**: Real-time acoustic visualizers, vocal formants ribbons, 24-band spectrum analyzers, and live microphone input.
+   - States: `waveform`, `bars`, `radial`, `cadence`, `matrix`, `sonar`, `helix`, `particles`, `spectrogram`
+   - File: `sonix/sonix-core.js`
+
+4. **Tactile (`<tactile-core>`)**: Zero-MP3 synthesized UI sound engine with companion micro-haptic pads.
+   - States / Sounds: `click`, `toggle`, `chime`, `ai`, `typing`, `whoosh`, `pulse`, `error`, `dial`
+   - Trigger via attribute: `<button data-tactile="click">Click Me</button>` or programmatic `window.Tactile.play('click')`
+   - File: `tactile/tactile-core.js`
+
+5. **Cipher (`<cipher-core>`)**: Kinetic typography, rolling mechanical pricing odometers, and particle redaction privacy veils.
+   - States: `scramble`, `odometer`, `redact`, `stream`, `glitch`, `flip`, `morph`, `binary`, `wave`
+   - File: `cipher/cipher-core.js`
+
+6. **Chronos (`<chronos-core>`)**: Deterministic AI reasoning trees, AST codebase laser scanners, and verification pipeline stages.
+   - States: `thought`, `shimmer`, `codescan`, `rag`, `context`, `toolcall`, `sandbox`, `diffusion`, `swarm`
+   - File: `chronos/chronos-core.js`
+
+7. **Pulse (`<pulse-core>`)**: High-frequency telemetry sparklines, server ECG heartbeats, latency heatmaps, and 90-day SLA uptime bars.
+   - States: `sparkline`, `heartbeat`, `uptime`, `gauge`, `heatmap`, `band`, `scatter`, `ring`, `histogram`
+   - File: `pulse/pulse-core.js`
+
+## Global Attributes
+All visual engines accept:
+- `theme`: `"pearl"` | `"indigo"` | `"emerald"` | `"amber"` | `"cyan"` | `"crimson"`
+- `width`: Number or string (e.g. `280`, `"100%"`)
+- `height`: Number or string (e.g. `140`, `"100%"`)

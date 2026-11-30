@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111625" />
+      <stop offset="100%" stop-color="#05070e" />
+    </linearGradient>
+    <linearGradient id="wavePrimary" x1="16" y1="50" x2="84" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="waveSecondary" x1="16" y1="50" x2="84" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="frameStroke" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.06)" />
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="92" height="92" rx="22" fill="url(#bgGrad)" stroke="url(#frameStroke)" stroke-width="1.5" />
+
+  <circle cx="50" cy="50" r="32" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="16" y1="50" x2="84" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <path d="M 18 50 C 28 32, 38 68, 50 50 C 62 32, 72 68, 82 50" stroke="url(#waveSecondary)" stroke-width="2" stroke-linecap="round" />
+  <path d="M 18 50 C 29 70, 39 26, 50 50 C 61 74, 71 30, 82 50" stroke="url(#wavePrimary)" stroke-width="2.6" stroke-linecap="round" />
+
+  <circle cx="18" cy="50" r="2.5" fill="#38bdf8" />
+  <circle cx="50" cy="50" r="3.2" fill="#ffffff" />
+  <circle cx="50" cy="50" r="7.5" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+  <circle cx="82" cy="50" r="2.5" fill="#818cf8" />
+
+  <circle cx="34" cy="24" r="1.4" fill="rgba(255,255,255,0.45)" />
+  <circle cx="50" cy="18" r="1.6" fill="rgba(56,189,248,0.75)" />
+  <circle cx="66" cy="24" r="1.4" fill="rgba(255,255,255,0.45)" />
+</svg>

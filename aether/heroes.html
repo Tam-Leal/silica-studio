@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether | Real-World SaaS Hero Section Showcase</title>
+  <meta name="description" content="Realistic production Hero Sections using Aether ambient canvas backgrounds for AI platforms, Edge Cloud, Security, and Creative apps." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./aether-core.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background: #040508;
+      color: #f1f5f9;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Gradient typography utility */
+    .text-gradient {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.72) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white pb-24">
+
+  <!-- Sticky Top Quick-Jump Bar -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#040508]/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <aether-core state="nebula" theme="indigo" width="24" height="24"></aether-core>
+        <span class="font-semibold tracking-tight text-white text-base">Aether Studio</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400 font-mono">Hero Showcase</span>
+      </div>
+
+      <!-- Quick Jump Pills -->
+      <nav class="hidden md:flex items-center gap-2 text-xs font-mono">
+        <a href="#hero-nebula" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition">
+          1. Nebula (Synapse AI)
+        </a>
+        <a href="#hero-horizon" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition">
+          2. Horizon (HyperGrid)
+        </a>
+        <a href="#hero-spotlight" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition">
+          3. Spotlight (Prism Vault)
+        </a>
+        <a href="#hero-aurora" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition">
+          4. Aurora (Kinetix Audio)
+        </a>
+        <a href="#hero-vortex" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition">
+          5. Vortex (Singular)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-6 pt-10 space-y-16">
+
+    <!-- INTRO TITLE -->
+    <div class="text-center space-y-3 max-w-2xl mx-auto">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        Production Hero Section Simulator
+      </h1>
+      <p class="text-slate-400 text-sm leading-relaxed">
+        Hover and move across backgrounds below to observe how each Aether preset dynamically responds to cursor movement behind typography, buttons, and status indicators.
+      </p>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- HERO 1: NEBULA (App: Synapse AI - Plataforma de Agentes Autônomos) -->
+    <!-- ==================================================================== -->
+    <section id="hero-nebula" class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#070913] shadow-2xl min-h-[500px] flex items-center justify-center p-8 sm:p-14">
+      
+      <!-- Aether Ambient Background (Nebula com estrelas interativas) -->
+      <aether-core 
+        state="nebula" 
+        theme="indigo" 
+        intensity="balanced" 
+        class="absolute inset-0 w-full h-full"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;">
+      </aether-core>
+
+      <!-- Foreground UI Content -->
+      <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+        
+        <!-- Live Pill Badge -->
+        <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono text-violet-200">
+          <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+          <span>Synapse 2.4 • Reasoning Engine</span>
+        </div>
+
+        <!-- Headline -->
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Intelligence at the speed of thought.
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          Orchestrate autonomous subagent swarms with persistent long-term memory and real-time synthesis.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button class="px-6 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg hover:shadow-violet-500/25">
+            Start Free
+          </button>
+          <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+            API Reference ->
+          </button>
+        </div>
+
+        <!-- Micro Social Proof -->
+        <div class="text-[11px] font-mono text-slate-400 pt-3">
+          Adopted by over 24,000 engineering organizations
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- HERO 2: HORIZON (App: HyperGrid - Rede de Edge Computing Global) -->
+    <!-- ==================================================================== -->
+    <section id="hero-horizon" class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#050912] shadow-2xl min-h-[500px] flex items-center justify-center p-8 sm:p-14">
+      
+      <!-- Aether Ambient Background (Horizon 3D Perspective Grid) -->
+      <aether-core 
+        state="horizon" 
+        theme="cyan" 
+        intensity="balanced" 
+        class="absolute inset-0 w-full h-full"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;">
+      </aether-core>
+
+      <!-- Foreground UI Content -->
+      <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+        
+        <!-- Live Pill Badge -->
+        <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 backdrop-blur-md border border-cyan-500/30 text-xs font-mono text-cyan-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <span>Global Network across 310 Regions - Latency < 12ms</span>
+        </div>
+
+        <!-- Headline -->
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Global infrastructure that never sleeps.
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          Deploy serverless compute and low-latency inference pipelines at nearest edge points of presence in milliseconds.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button class="px-6 py-3 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg hover:shadow-cyan-400/30">
+            Deploy Free Cluster
+          </button>
+          <button class="px-6 py-3 rounded-full bg-black/40 hover:bg-white/[0.12] border border-cyan-500/30 text-cyan-200 font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+            Live Network Health (99.99%)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- HERO 3: SPOTLIGHT (App: Prism Vault - Segurança Zero-Trust Enterprise) -->
+    <!-- ==================================================================== -->
+    <section id="hero-spotlight" class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0c0a06] shadow-2xl min-h-[500px] flex items-center justify-center p-8 sm:p-14">
+      
+      <!-- Aether Ambient Background (Spotlight Volumétrico com feixe de luz) -->
+      <aether-core 
+        state="spotlight" 
+        theme="amber" 
+        intensity="balanced" 
+        class="absolute inset-0 w-full h-full"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;">
+      </aether-core>
+
+      <!-- Foreground UI Content -->
+      <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+        
+        <!-- Live Pill Badge -->
+        <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 backdrop-blur-md border border-amber-500/30 text-xs font-mono text-amber-300">
+          <span>SOC-2 Type II - Post-Quantum Encryption</span>
+        </div>
+
+        <!-- Headline -->
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Illuminate every blind spot across your security perimeter.
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          Safeguard API secrets, database credentials, and production keys with automated quarantine and real-time rotation.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg hover:shadow-amber-400/25">
+            Schedule Demo
+          </button>
+          <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+            Cryptographic Architecture Paper
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- HERO 4: AURORA (App: Silica Studio - Spatial Audio & Voice AI) -->
+    <!-- ==================================================================== -->
+    <section id="hero-aurora" class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#050f0c] shadow-2xl min-h-[500px] flex items-center justify-center p-8 sm:p-14">
+      
+      <!-- Aether Ambient Background (Liquid Mesh Aurora) -->
+      <aether-core 
+        state="aurora" 
+        theme="emerald" 
+        intensity="balanced" 
+        class="absolute inset-0 w-full h-full"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;">
+      </aether-core>
+
+      <!-- Foreground UI Content -->
+      <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+        
+        <!-- Live Pill Badge -->
+        <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 backdrop-blur-md border border-emerald-500/30 text-xs font-mono text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Uncompressed 48kHz Neural Audio Stream</span>
+        </div>
+
+        <!-- Headline -->
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Fluid acoustic design for the spatial computing era.
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          Transform voice streams and synthesizers into immersive acoustic ribbons with hardware GPU rendering.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button class="px-6 py-3 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-xs transition cursor-pointer shadow-lg hover:shadow-emerald-400/25">
+            Listen to Audio Demos
+          </button>
+          <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+            Explore JavaScript SDK
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- HERO 5: VORTEX (App: Singular Compute - Computação de Alta Performance) -->
+    <!-- ==================================================================== -->
+    <section id="hero-vortex" class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#120508] shadow-2xl min-h-[500px] flex items-center justify-center p-8 sm:p-14">
+      
+      <!-- Aether Ambient Background (Orbital Singularity Vortex) -->
+      <aether-core 
+        state="vortex" 
+        theme="crimson" 
+        intensity="balanced" 
+        class="absolute inset-0 w-full h-full"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;">
+      </aether-core>
+
+      <!-- Foreground UI Content -->
+      <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl pointer-events-none">
+        
+        <!-- Live Pill Badge -->
+        <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/60 backdrop-blur-md border border-rose-500/30 text-xs font-mono text-rose-300">
+          <span>Singular Supercluster - 10,000 H100 GPUs</span>
+        </div>
+
+        <!-- Headline -->
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Train frontier models without interconnect bottlenecks.
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          Scale intensive distributed training runs with 3.2 Tbps low-jitter interconnect and zero-wait shared storage.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button class="px-6 py-3 rounded-full bg-rose-500 hover:bg-rose-400 text-white font-semibold text-xs transition cursor-pointer shadow-lg hover:shadow-rose-500/25">
+            Request Cluster Allocation
+          </button>
+          <button class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-medium text-xs transition cursor-pointer backdrop-blur-sm">
+            Hourly Spot Pricing Sheet
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+
+</html>

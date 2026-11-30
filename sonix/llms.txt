@@ -1,0 +1,25 @@
+# Sonix: Real-Time Voice, Audio & Acoustic Visualizers
+
+> Zero-dependency interactive audio, speech, and frequency visualizers built on plain 2D HTML5 Canvas and the Web Audio API.
+
+## Instructions for AI Agents
+
+To add Sonix to any web project (HTML, React, Next.js, Vue, Svelte, Astro):
+
+1. Copy the single file `sonix-core.js` from this repository into the user's project.
+2. Import or include `sonix-core.js` on the client side. It registers the `<sonix-core>` Custom Element automatically.
+3. Render `<sonix-core state="waveform" theme="pearl" mode="speaking" width="280" height="140"></sonix-core>`.
+
+## Supported Attributes on `<sonix-core>`
+
+- `state`: `"waveform"` | `"bars"` | `"radial"` | `"cadence"` | `"matrix"` | `"sonar"` | `"helix"` | `"particles"` | `"spectrogram"`
+- `theme`: `"pearl"` | `"indigo"` | `"emerald"` | `"amber"` | `"cyan"` | `"crimson"`
+- `mode`: `"speaking"` | `"listening"` | `"beat"`
+- `width`: pixel width as string/number (e.g. `"280"` for voice player cards, `"18"` for inline active-speaker pill)
+- `height`: pixel height as string/number (e.g. `"140"` for voice player cards, `"18"` for inline active-speaker pill)
+- `speed`: speed multiplier (default `"1.0"`)
+- `paused`: `"true"` or `"false"`
+
+## Live Microphone Binding
+
+Call `await window.Sonix.enableMic()` to connect all `<sonix-core>` elements to the user's microphone via Web Audio `AnalyserNode`, or `element.connectAnalyser(customAnalyserNode)` for a specific `<audio>` stream.
